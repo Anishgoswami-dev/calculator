@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* ====== THEME VARIABLES ====== */
+body.dark {
+  --bg: #111;
+  --calc: #2b2b2b;
+  --btn: #444;
+  --text: #00e5ff;
+  --display: #000;
+  --op: #ff9800;
+  --equal: #00e5ff;
+}
+
+body.light {
+  --bg: #f2f2f2;
+  --calc: #ffffff;
+  --btn: #e0e0e0;
+  --text: #222;
+  --display: #fafafa;
+  --op: #ff9800;
+  --equal: #03a9f4;
+}
+
+/* ====== BASE ====== */
+body {
+  margin: 0;
+  height: 100vh;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  transition: 0.3s;
+}
+
+.calculator {
+  width: 330px;
+  background: var(--calc);
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* ====== TOP BAR ====== */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+/* ====== DISPLAY ====== */
+#display {
+  width: 100%;
+  height: 60px;
+  font-size: 28px;
+  background: var(--display);
+  color: var(--text);
+  border: none;
+  border-radius: 10px;
+  text-align: right;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+/* ====== BUTTONS ====== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  height: 55px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--btn);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.op {
+  background: var(--op);
+  color: #000;
+}
+
+.equal {
+  background: var(--equal);
+  color: #000;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+/* ====== TOGGLE SWITCH ====== */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 22px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background: #ccc;
+  border-radius: 22px;
+  inset: 0;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .slider {
+  background: #03a9f4;
+}
+
+input:checked + .slider::before {
+  transform: translateX(20px);
+}
